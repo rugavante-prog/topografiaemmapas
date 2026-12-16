@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topografia em Mapas | 100 Mapas Visuais</title>
+<meta name="description" content="100 mapas visuais de topografia: do levantamento em campo à planta topográfica.">
+<link rel="preload" as="image" href="img/hero.webp">
+<!-- META PIXEL: colar aqui o código do pixel com o ID do produto -->
+<!-- UTMIFY: colar aqui o script de UTM da Utmify -->
+<style>
+:root{
+  --bg:#F7F5EF;--fg:#2F3E46;--card:#fff;--primary:#556B2F;--dark:#3E4F22;--dark-fg:#F7F5EF;
+  --cta:#F3722C;--cta-dark:#C9561A;--beige:#EDE0C8;--muted:#EEE9DD;--muted-fg:#5d6a6f;--border:#E2DACB;
+  --shadow-soft:0 8px 24px -12px rgba(62,79,34,.30);--shadow-lift:0 18px 40px -16px rgba(243,114,44,.55);
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:800;letter-spacing:-.01em;line-height:1.25}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;text-align:center}
+.topbar{background:var(--dark);color:#fff;border-bottom:3px solid var(--cta);text-align:center;font-size:14px;font-weight:700;padding:10px 12px}
+.badge{display:inline-block;background:var(--beige);color:var(--dark);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:30px;color:var(--dark);margin:16px 0 18px}
+.hero h1 span{color:var(--cta)}
+.hero img{border-radius:20px;box-shadow:var(--shadow-soft);margin:0 auto 18px}
+.sub{font-size:17px;color:var(--muted-fg);margin-bottom:18px}
+.checks{list-style:none;text-align:left;display:inline-flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600;margin-bottom:22px}
+.btn{display:block;width:100%;max-width:440px;margin:0 auto;background:var(--cta);color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase;padding:18px 16px;border-radius:16px;box-shadow:var(--shadow-lift);border-bottom:4px solid var(--cta-dark);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.note{font-size:13px;color:var(--muted-fg);margin-top:10px}
+h2{font-size:26px;color:var(--dark);margin-bottom:8px}
+.lead{color:var(--muted-fg);margin-bottom:22px}
+.label{display:inline-block;color:var(--cta);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.cat{margin-top:26px;text-align:left}
+.cat h3{font-size:19px;color:var(--dark)}
+.cat p{font-size:14px;color:var(--muted-fg);margin-bottom:10px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.car figure{flex:0 0 74%;min-width:0;scroll-snap-align:start;background:#fff;border-radius:14px;box-shadow:var(--shadow-soft);overflow:hidden}
+.car img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:var(--muted)}
+.car figcaption{font-size:13px;font-weight:700;padding:8px 10px;text-align:left}
+.hint{font-size:12px;color:var(--muted-fg);text-align:right}
+.list{list-style:none;text-align:left;display:flex;flex-direction:column;gap:12px;margin:8px 0 26px}
+.list li{background:#fff;border-radius:14px;padding:14px 16px;font-weight:600;box-shadow:var(--shadow-soft)}
+.kit{display:flex;flex-direction:column;gap:16px;margin-top:22px;text-align:left}
+.kcard{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow-soft)}
+.kcard h3{font-size:18px;color:var(--primary)}
+.kcard small{color:var(--muted-fg)}
+.kcard ul{list-style:none;margin-top:12px;font-size:14px;color:var(--muted-fg)}
+.kcard li{border-bottom:1px solid var(--border);padding:7px 0}
+.kcard li.more{border:0;font-weight:700;color:var(--primary)}
+.urg{background:var(--dark);color:var(--dark-fg)}
+.urg h2{color:#fff}
+.timer{max-width:384px;margin:24px auto;display:flex;gap:12px}
+.timer div{flex:1;background:#2b3818;border-radius:16px;padding:14px 8px;border-bottom:4px solid var(--cta)}
+.timer b{display:block;font-family:var(--serif);font-size:36px;line-height:1;color:#fff}
+.timer span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.urg p{opacity:.9;margin-bottom:22px}
+.ideal{list-style:none;text-align:left;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.ideal li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-soft);font-weight:600}
+.ideal b{font-family:var(--serif);font-size:24px;color:var(--cta);min-width:34px}
+.recv img{border-radius:20px;box-shadow:var(--shadow-soft);margin:18px auto}
+.bon{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.bcard{min-width:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-soft);text-align:left}
+.bcard img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+.bcard div{padding:10px 12px}
+.bcard h3{font-size:15px;color:var(--dark)}
+.bcard s{color:#a55;font-size:13px}
+.bcard b{color:var(--primary);font-size:13px}
+.bcard p{font-size:12.5px;color:var(--muted-fg);margin-top:4px}
+.plan{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:var(--shadow-soft);margin-top:22px;text-align:left;position:relative}
+.plan.best{border:3px solid var(--cta)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--cta);color:#fff;font-weight:800;font-size:13px;padding:5px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:22px;color:var(--dark);text-align:center;margin-top:6px}
+.plan img{border-radius:16px;margin:14px auto}
+.price{text-align:center;margin:8px 0 14px}
+.price s{color:var(--muted-fg)}
+.price strong{display:block;font-family:var(--serif);font-size:44px;color:var(--primary);line-height:1.1}
+.price small{color:var(--muted-fg)}
+.plan ul{list-style:none;font-size:15px;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.plan .save{background:var(--beige);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--dark);margin-bottom:16px}
+.plan .btn.alt{background:var(--primary);border-color:var(--dark);box-shadow:none;animation:none}
+.dep{display:flex;flex-direction:column;gap:12px;margin-top:18px;text-align:left}
+.dep blockquote{background:#fff;border-radius:16px;padding:16px;box-shadow:var(--shadow-soft);font-style:italic}
+.dep cite{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--primary);margin-top:8px}
+.gar{background:var(--beige);border-radius:20px;padding:24px;margin-top:8px}
+.gar h2{font-size:22px}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:16px;text-align:left}
+.steps div{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-soft);font-weight:600}
+.steps b{font-family:var(--serif);font-size:24px;color:var(--cta)}
+details{background:#fff;border-radius:14px;margin-top:10px;box-shadow:var(--shadow-soft);text-align:left}
+summary{cursor:pointer;font-weight:700;padding:14px 16px;list-style:none}
+summary::after{content:"+";float:right;color:var(--cta);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 16px 14px;color:var(--muted-fg);font-size:15px}
+footer{background:var(--dark);color:var(--dark-fg);text-align:center;font-size:13px;padding:24px 20px;opacity:.95}
+@media(min-width:900px){.wrap{max-width:720px}.hero h1{font-size:38px}.car figure{flex-basis:30%}.bon{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">⏳ Oferta por tempo limitado — Válida até hoje, <span class="hoje"></span> às 23:59</div>
+
+<section class="hero"><div class="wrap">
+  <span class="badge">Topografia em Mapas</span>
+  <h1>100 Mapas Visuais de Topografia — <span>do levantamento em campo à planta topográfica</span>, sem esquecer fórmula nem confundir coordenada</h1>
+  <img src="img/hero.webp" width="1000" height="667" alt="Apostila Topografia em Mapas com mapas visuais, tablet e estação total">
+  <p class="sub">Dos ângulos ao cálculo de área e volume: consulte de forma simples e visual equipamentos, medições e procedimentos — mesmo que hoje você dependa do colega mais experiente no campo.</p>
+  <ul class="checks"><li>✅ Cada procedimento de campo no passo a passo</li><li>✅ Fórmulas com exemplo resolvido</li><li>✅ Consulte no celular, no meio do levantamento</li></ul>
+  <a class="btn checkout" data-plan="completo" href="#CHECKOUT_COMPLETO">Quero topografia sem dúvida</a>
+  <p class="note">Acesso imediato por e-mail e WhatsApp após a confirmação da compra</p>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <h2>Um mapa visual para cada etapa</h2>
+  <p class="lead">Veja alguns exemplos abaixo</p>
+  <div id="carrossel"></div>
+</div></section>
+
+<section style="background:var(--muted)"><div class="wrap">
+  <h2>O que cada mapa possui</h2>
+  <ul class="list">
+    <li>✅ Desenho do procedimento no campo</li>
+    <li>✅ Fórmula com exemplo numérico resolvido</li>
+    <li>✅ Caixa “Cuidado com a pegadinha”: o erro que estraga o levantamento</li>
+    <li>✅ Caixa “Lembre rápido”: o resumo pra consultar no campo</li>
+  </ul>
+  <a class="btn" href="#planos">Quero o kit completo agora</a>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Benefícios</span>
+  <h2>Por que ter o seu Topografia em Mapas</h2>
+  <ul class="list">
+    <li>🤍 Pare de esquecer fórmula no campo</li>
+    <li>🤍 Feche a poligonal sem retrabalho</li>
+    <li>🤍 Ganhe autonomia sem depender do colega</li>
+    <li>🤍 Entregue planta e memorial completos</li>
+    <li>🤍 Consulte no celular, no levantamento</li>
+  </ul>
+  <a class="btn" href="#planos">Quero topografia sem dúvida</a>
+</div></section>
+
+<section style="background:var(--muted)"><div class="wrap">
+  <span class="label">Conteúdo do kit</span>
+  <h2>Tudo que você vai aprender no Topografia em Mapas</h2>
+  <p class="lead">100 mapas em 5 categorias</p>
+  <div class="kit" id="kit"></div>
+</div></section>
+
+<section class="urg"><div class="wrap">
+  <h2>Até quando você vai voltar pro campo pra refazer levantamento por um erro de conta?</h2>
+  <div class="timer"><div><b id="hh">00</b><span>horas</span></div><div><b id="mm">00</b><span>min</span></div><div><b id="ss">00</b><span>seg</span></div></div>
+  <p>O preço promocional com os 4 bônus inclusos é válido apenas por tempo limitado. Quando o contador zerar, os bônus saem da oferta e o valor volta ao normal.</p>
+  <a class="btn" href="#planos">Garantir com os 4 bônus</a>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Feito para você</span>
+  <h2>Ideal para você que...</h2>
+  <ul class="ideal">
+    <li><b>01</b>É auxiliar de topografia e quer subir de cargo</li>
+    <li><b>02</b>É estudante e precisa entender pra prova e estágio</li>
+    <li><b>03</b>É engenheiro e quer conferir o trabalho do topógrafo</li>
+    <li><b>04</b>Confunde azimute, rumo e coordenada</li>
+    <li><b>05</b>Quer pegar serviço de levantamento por conta própria</li>
+  </ul>
+</div></section>
+
+<section class="recv" style="background:var(--muted)"><div class="wrap">
+  <h2>Tudo que você vai receber</h2>
+  <img src="img/kit-completo.webp" width="800" height="800" loading="lazy" alt="Kit completo Topografia em Mapas">
+  <ul class="checks"><li>✅ 100 mapas visuais</li><li>✅ 5 categorias: Fundamentos, Escalas e Coordenadas · Equipamentos · Levantamento Planimétrico · Altimetria e Curvas de Nível · Cálculos e Entregas</li><li>✅ Explicação no desenho + caixas de alerta em cada mapa</li><li>✅ Acesso vitalício</li></ul>
+  <h2 style="font-size:22px">+ 4 Bônus exclusivos</h2>
+  <div class="bon" id="bonus"></div>
+</div></section>
+
+<section id="planos"><div class="wrap">
+  <h2>Escolha seu plano</h2>
+  <div class="plan best">
+    <span class="tag">⭐ Mais vendido</span>
+    <h3>Kit Completo</h3>
+    <img src="img/kit-completo.webp" width="800" height="800" loading="lazy" alt="Kit Completo">
+    <div class="price"><s>de R$197,00</s><strong>R$97,00</strong><small>à vista · sem mensalidade</small></div>
+    <ul>
+      <li>✅ Pack completo com os 100 mapas</li>
+      <li>✅ Fundamentos, Escalas e Coordenadas completo</li>
+      <li>✅ Equipamentos completo</li>
+      <li>✅ Levantamento Planimétrico completo</li>
+      <li>✅ Altimetria e Curvas de Nível completo</li>
+      <li>✅ Cálculos e Entregas completo</li>
+      <li>🎁 Formulário de Cálculos Topográficos (R$47)</li>
+      <li>🎁 Checklist de Levantamento em Campo (R$37)</li>
+      <li>🎁 Guia Visual de Estação Total (R$37)</li>
+      <li>🎁 Atlas de Erros Topográficos (R$27)</li>
+      <li>✅ Acesso vitalício</li>
+    </ul>
+    <div class="save">Você economiza R$148 em bônus, grátis</div>
+    <a class="btn checkout" data-plan="completo" href="#CHECKOUT_COMPLETO">Quero o kit completo agora</a>
+    <p class="note" style="text-align:center">Acesso imediato por WhatsApp ou e-mail</p>
+  </div>
+  <div class="plan">
+    <h3>Kit Básico</h3>
+    <img src="img/kit-basico.webp" width="800" height="800" loading="lazy" alt="Kit Básico">
+    <div class="price"><strong>R$39,90</strong><small>à vista · sem mensalidade</small></div>
+    <ul><li>✅ Todos os 100 mapas</li><li>✅ Acesso vitalício</li><li>⬜ Sem os 4 bônus</li></ul>
+    <a class="btn checkout alt" data-plan="basico" href="#CHECKOUT_BASICO">Quero o kit básico</a>
+  </div>
+</div></section>
+
+<section style="background:var(--muted)"><div class="wrap">
+  <h2>Quem já usa</h2>
+  <div class="dep">
+    <blockquote>“Eu travava no fechamento da poligonal. Agora faço sozinho.”<cite>Renan, 27 anos, auxiliar de topografia</cite></blockquote>
+    <blockquote>“Passei na prova de topografia estudando pelos mapas.”<cite>Camila, 21 anos, estudante de engenharia</cite></blockquote>
+    <blockquote>“Deixo no celular no campo. Bateu dúvida, abro e resolvo.”<cite>Edson, 45 anos, topógrafo</cite></blockquote>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="gar"><h2>🛡️ Garantia Vitalícia</h2><p>Sem prazo, sem burocracia.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Como funciona depois da compra</h2>
+  <div class="steps"><div><b>01</b>Você finaliza o pagamento.</div><div><b>02</b>Recebe o acesso no e-mail e no WhatsApp.</div><div><b>03</b>Abre o mapa da sua dúvida e resolve na hora.</div></div>
+</div></section>
+
+<section style="background:var(--muted)"><div class="wrap">
+  <span class="label">Perguntas frequentes</span>
+  <h2>Ficou com alguma dúvida?</h2>
+  <div id="faq"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Oferta válida até hoje, <span class="hoje"></span> às 23:59</h2>
+  <p class="lead">Depois disso o preço volta ao normal e os bônus saem da oferta.</p>
+  <a class="btn" href="#planos">Quero meu Topografia em Mapas</a>
+</div></section>
+
+<footer>© 2026 Topografia em Mapas — Material de consulta. Confira o manual do equipamento e as normas vigentes (NBR 13133). Todos os direitos reservados.</footer>
+
+<script>
+var CHECKOUT={completo:'#CHECKOUT_COMPLETO',basico:'#CHECKOUT_BASICO'};
+var PRICE={completo:97.00,basico:39.90};
+var G=[
+ ['📐','Fundamentos, Escalas e Coordenadas','a base',[['01','O que a topografia mede (e o que não mede)'],['02','Escalas e conversão de unidades'],['03','Graus, grados e radianos'],['04','Coordenadas planas x geográficas'],['05','UTM sem mistério']]],
+ ['🔭','Equipamentos','do teodolito ao GNSS',[['06','Estação total: partes e funções'],['07','Instalar e nivelar o tripé'],['08','Centragem e calagem'],['09','Prisma e bastão'],['10','Nível óptico e mira']]],
+ ['🗺️','Levantamento Planimétrico','medindo o terreno',[['11','Poligonal aberta x fechada'],['12','Irradiação'],['13','Caderneta de campo: como anotar'],['14','Erro de fechamento angular'],['15','Erro de fechamento linear']]],
+ ['⛰️','Altimetria e Curvas de Nível','a altura do terreno',[['16','Nivelamento geométrico'],['17','Nivelamento trigonométrico'],['18','Cota x altitude'],['19','Curvas de nível: como ler'],['20','Interpolação de curvas']]],
+ ['🧮','Cálculos e Entregas','o escritório',[['21','Área pelo método de Gauss'],['22','Distância entre coordenadas'],['23','Volume por seções'],['24','Locação de obra'],['25','Planta topográfica: o que não pode faltar']]]
+];
+var K=[
+ ['📐','Fundamentos, Escalas e Coordenadas','a base',['O que a topografia mede (e o que não mede)','Escalas e conversão de unidades','Graus, grados e radianos','Coordenadas planas x geográficas','UTM sem mistério','Azimute x rumo','Conversão azimute ↔ rumo']],
+ ['🔭','Equipamentos','do teodolito ao GNSS',['Estação total: partes e funções','Instalar e nivelar o tripé','Centragem e calagem','Prisma e bastão','Nível óptico e mira','GNSS RTK: base e rover','Cuidados e calibração']],
+ ['🗺️','Levantamento Planimétrico','medindo o terreno',['Poligonal aberta x fechada','Irradiação','Caderneta de campo: como anotar','Erro de fechamento angular','Erro de fechamento linear','Compensação da poligonal','Levantamento de divisas e edificações']],
+ ['⛰️','Altimetria e Curvas de Nível','a altura do terreno',['Nivelamento geométrico','Nivelamento trigonométrico','Cota x altitude','Curvas de nível: como ler','Interpolação de curvas','Perfil longitudinal','Declividade em %']],
+ ['🧮','Cálculos e Entregas','o escritório',['Área pelo método de Gauss','Distância entre coordenadas','Volume por seções','Locação de obra','Planta topográfica: o que não pode faltar','Memorial descritivo','Os erros topográficos mais comuns']]
+];
+var B=[
+ ['1','Formulário de Cálculos Topográficos','R$47','Todas as fórmulas numa consulta rápida, com exemplo.'],
+ ['2','Checklist de Levantamento em Campo','R$37','O que levar, conferir e anotar antes de sair.'],
+ ['3','Guia Visual de Estação Total','R$37','Menus e funções mais usadas, tela por tela.'],
+ ['4','Atlas de Erros Topográficos','R$27','Os erros mais comuns e como evitar cada um.']
+];
+var F=[
+ ['Serve pra qual equipamento?','Os procedimentos valem pros equipamentos mais comuns. Sempre confira o manual do seu aparelho.'],
+ ['Serve pra estudante?','Sim, é ótimo pra prova e pro estágio.'],
+ ['Tem georreferenciamento?','O básico de GNSS sim. O passo a passo do INCRA/SIGEF está no Georreferenciamento em Mapas.'],
+ ['É curso em vídeo?','Não. São mapas visuais em PDF pra consultar na hora que precisar.'],
+ ['Funciona no celular?','Sim, no celular, no tablet e no computador. Também dá pra imprimir.'],
+ ['Como recebo?','Por e-mail e WhatsApp, logo após a confirmação do pagamento.'],
+ ['O acesso expira?','Não, é vitalício.'],
+ ['Os bônus são grátis mesmo?','Sim, vêm no Kit Completo enquanto o contador estiver ativo.'],
+ ['O pagamento é seguro?','Sim, Pix ou cartão pela plataforma de pagamento.']
+];
+document.getElementById('carrossel').innerHTML=G.map(function(c){return '<div class="cat"><h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><div class="car">'+c[3].map(function(m){return '<figure><img src="img/mapas/mapa-'+m[0]+'.webp" width="900" height="1350" loading="lazy" alt="'+m[1]+'"><figcaption>'+m[1]+'</figcaption></figure>'}).join('')+'</div><div class="hint">arraste para o lado →</div></div>'}).join('');
+document.getElementById('kit').innerHTML=K.map(function(c){return '<div class="kcard"><h3>'+c[0]+' '+c[1]+' (20 mapas)</h3><small>'+c[2]+'</small><ul>'+c[3].map(function(t){return '<li>'+t+'</li>'}).join('')+'<li class="more">E muito mais</li></ul></div>'}).join('');
+document.getElementById('bonus').innerHTML=B.map(function(b){return '<div class="bcard"><img src="img/bonus-'+b[0]+'.webp" width="440" height="660" loading="lazy" alt="'+b[1]+'"><div><h3>🎁 '+b[1]+'</h3><s>de '+b[2]+'</s> <b>por GRÁTIS</b><p>'+b[3]+'</p></div></div>'}).join('');
+document.getElementById('faq').innerHTML=F.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('');
+(function(){var d=new Date(),s=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);document.querySelectorAll('.hoje').forEach(function(e){e.textContent=s})})();
+(function(){var k='tm_end',end;try{end=+sessionStorage.getItem(k)}catch(e){}if(!end||end<Date.now()){end=Date.now()+(2*3600+47*60)*1000;try{sessionStorage.setItem(k,end)}catch(e){}}
+function t(){var r=Math.max(0,end-Date.now()),h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),s=Math.floor(r%6e4/1e3);document.getElementById('hh').textContent=('0'+h).slice(-2);document.getElementById('mm').textContent=('0'+m).slice(-2);document.getElementById('ss').textContent=('0'+s).slice(-2)}t();setInterval(t,1000)})();
+document.querySelectorAll('a.checkout').forEach(function(a){var p=a.getAttribute('data-plan');a.href=CHECKOUT[p];a.addEventListener('click',function(e){try{if(window.fbq)fbq('track','InitiateCheckout',{value:PRICE[p],currency:'BRL'})}catch(x){}var url=CHECKOUT[p];if(url.charAt(0)==='#')return;e.preventDefault();if(window.redirectWithParams){window.redirectWithParams(url)}else{var q=location.search;window.location.href=url+(q?(url.indexOf('?')>-1?'&':'?')+q.slice(1):'')}})});
+</script>
+</body>
+</html>
